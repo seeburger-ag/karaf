@@ -107,11 +107,10 @@ public class ShellFactoryImpl implements ShellFactory {
                 // Create the session as its user, like the local console does, so that it knows its user while it
                 // is built (for example to pick the user's history file)
                 shell = JaasHelper.doAs(subject, (PrivilegedAction<Session>) () -> sessionFactory.create(in, pout,
-                        perr, terminal, encoding, this::destroy));
+                                                                                                         perr, terminal, encoding, this::destroy));
                 for (Map.Entry<String, String> e : environment.getEnv().entrySet()) {
                     shell.put(e.getKey(), e.getValue());
                 }
-                shell.put(Subject.class.getName(), subject);
                 JaasHelper.runAs(subject, () ->
                         new Thread(shell, "Karaf ssh console user " + ShellUtil.getCurrentUserName()).start());
             } catch (Exception e) {
